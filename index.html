@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Focus Management Services — Administración profesional de condominios residenciales y comerciales, urbanizaciones y propiedades en Puerto Rico desde 2014." />
+  <title>Focus Management Services</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+  /* ================================================================
+     FOCUS MANAGEMENT SERVICES — Mistral Design System SPA
+  ================================================================ */
+
+  :root {
+    --primary:         #fa520f;
+    --primary-deep:    #cc3a05;
+    --sunshine:        #ffa110;
+    --yellow:          #ffd900;
+    --cream:           #fff8e0;
+    --cream-deeper:    #fff0c2;
+    --beige:           #e6d5a8;
+    --ink:             #1f1f1f;
+    --ink-tint:        #3d3d3d;
+    --slate:           #4a4a4a;
+    --steel:           #6a6a6a;
+    --muted:           #a8a8a8;
+    --hairline:        #ededed;
+    --hairline-strong: #c7c7c7;
+    --canvas:          #ffffff;
+    --dark:            #111111;
+    --sans:    'Inter', -apple-system, sans-serif;
+    --display: 'Inter', -apple-system, sans-serif;
+    --nav-h:  64px;
+    --wrap:   1200px;
+    --r-card: 12px;
+    --r-btn:  8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--canvas);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── SPA Page System ─────────────────────────────────────────── */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ── Promo Banner ─────────────────────────────────────────────── */
+  .promo-bar {
+    background: var(--ink);
+    color: var(--cream);
+    text-align: center;
+    padding: 8px 20px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .promo-bar span { color: var(--primary); }
+
+  /* ── Navigation ───────────────────────────────────────────────── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    height: var(--nav-h);
+    overflow: visible;
+    background: rgba(15,15,15,0.98);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    padding: 0 clamp(16px, 4vw, 48px);
+    gap: 32px;
+  }
+  .nav::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 120px; height: 2px;
+    background: linear-gradient(to right, var(--primary), transparent);
+    pointer-events: none;
+  }
+  .nav__brand {
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #fff;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .nav__brand span { color: var(--primary); }
+  .nav__links {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    flex: 1;
+    justify-content: center;
+  }
+  .nav__link {
+    background: none;
+    border: none;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.45);
+    cursor: pointer;
+    padding: 6px 14px;
+    border-radius: var(--r-btn);
+    transition: color 0.18s, background 0.18s;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .nav__link:hover, .nav__link.active { color: var(--primary); background: rgba(250,82,15,0.1); }
+  .nav__right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .lang-toggle {
+    display: flex;
+    background: rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .lang-btn {
+    background: none;
+    border: none;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 16px;
+    cursor: pointer;
+    color: rgba(255,255,255,0.4);
+    transition: background 0.18s, color 0.18s;
+  }
+  .lang-btn.active { background: var(--primary); color: #fff; }
+  .nav__cta {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 9px 20px;
+    border-radius: var(--r-btn);
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: background 0.18s, transform 0.12s;
+  }
+  .nav__cta:hover { background: var(--primary-deep); transform: translateY(-1px); }
+
+  /* Hamburger */
+  .nav__hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    margin-left: auto;
+  }
+  .nav__hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  .nav__hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav__hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav__hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .nav__mobile {
+    display: none;
+    position: fixed;
+    top: calc(var(--nav-h) + 36px);
+    left: 0; right: 0;
+    background: rgba(12,12,12,0.98);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 16px 24px 24px;
+    z-index: 899;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .nav__mobile.open { display: flex; }
+  .nav__mobile .nav__link {
+    width: 100%;
+    text-align: left;
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.55);
+  }
+  .nav__mobile .nav__cta {
+    margin-top: 8px;
+    text-align: center;
+    padding: 12px;
+  }
+  .nav__mobile .lang-toggle { align-self: flex-start; margin-top: 8px; }
+
+  @media (max-width: 768px) {
+    .nav__links, .nav__right { display: none; }
+    .nav__hamburger { display: flex; }
+  }
+
+  /* ── Sunset Stripe ────────────────────────────────────────────── */
+  .sunset-stripe {
+    width: 100%;
+    height: 8px;
+    background: linear-gradient(to right, #fa520f, #ff8105, #ffa110, #ffb83e, #ffd900, #fff8e0);
+    flex-shrink: 0;
+  }
+
+  /* ── Hero ─────────────────────────────────────────────────────── */
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+      url('https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=1920&q=80')
+      center / cover no-repeat;
+  }
+  .hero__bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(
+        105deg,
+        rgba(0,0,0,0.82) 0%,
+        rgba(0,0,0,0.55) 48%,
+        rgba(0,0,0,0.18) 100%
+      );
+    pointer-events: none;
+  }
+  .hero__inner {
+    position: relative;
+    width: 100%;
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 48px);
+    padding-top: 80px;
+  }
+  .hero__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 20px;
+  }
+  .hero__eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 2px;
+    background: var(--primary);
+    flex-shrink: 0;
+  }
+  .hero__title {
+    font-family: var(--display);
+    font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    color: #fff;
+    max-width: 640px;
+    margin-bottom: 22px;
+  }
+  .hero__sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 480px;
+    line-height: 1.6;
+    margin-bottom: 36px;
+  }
+  .hero__actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 64px; }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    font-family: var(--sans);
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 14px 28px;
+    border-radius: var(--r-btn);
+    cursor: pointer;
+    transition: background 0.18s, transform 0.12s;
+  }
+  .btn-primary:hover { background: var(--primary-deep); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: rgba(255,255,255,0.85);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    font-family: var(--sans);
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 12px 26px;
+    border-radius: var(--r-btn);
+    cursor: pointer;
+    transition: border-color 0.18s, color 0.18s, transform 0.12s;
+  }
+  .btn-outline:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
+  .hero__stats {
+    display: flex;
+    gap: 0;
+    flex-wrap: wrap;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--r-card);
+    overflow: hidden;
+    max-width: 480px;
+  }
+  .hero__stat {
+    flex: 1;
+    min-width: 100px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    padding: 18px 22px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .hero__stat:last-child { border-right: none; }
+  .hero__stat-num {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--primary);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .hero__stat-label { font-size: 0.65rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.45); }
+
+  /* ── Marquee ──────────────────────────────────────────────────── */
+  .marquee-strip {
+    overflow: hidden;
+    background: var(--primary);
+    padding: 14px 0;
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marqueeScroll 28s linear infinite;
+  }
+  .marquee-track:hover { animation-play-state: paused; }
+  .marquee-item {
+    white-space: nowrap;
+    padding: 0 40px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .marquee-item::after {
+    content: '·';
+    margin-left: 40px;
+    opacity: 0.5;
+  }
+  @keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── Stats Strip ──────────────────────────────────────────────── */
+  .stats-strip {
+    background: var(--dark);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .stats-inner {
+    display: flex;
+    align-items: stretch;
+  }
+  .stat-item {
+    flex: 1;
+    padding: clamp(36px, 5vw, 60px) clamp(24px, 4vw, 56px);
+    border-right: 1px solid rgba(255,255,255,0.06);
+    text-align: left;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-size: clamp(3rem, 5.5vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--primary);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+
+  /* ── Section Common ───────────────────────────────────────────── */
+  .section {
+    padding-block: 100px;
+  }
+  .section-wrap {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 48px);
+  }
+  .section-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(1.8rem, 3.8vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  .section-lead {
+    font-size: 1.05rem;
+    color: var(--slate);
+    line-height: 1.65;
+    max-width: 600px;
+    margin-bottom: 52px;
+  }
+
+  /* ── Services Grid ────────────────────────────────────────────── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr;
+    grid-template-rows: 280px 280px;
+    gap: 14px;
+  }
+  .services-grid .service-card:first-child {
+    grid-row: span 2;
+    min-height: unset;
+  }
+  .services-grid .service-card:last-child {
+    grid-column: span 2;
+    min-height: 180px;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 32px;
+  }
+  @media (max-width: 768px) {
+    .services-grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: none;
+    }
+    .services-grid .service-card:first-child { grid-row: auto; }
+    .services-grid .service-card:last-child { grid-column: auto; flex-direction: column; gap: 0; }
+  }
+  .service-card {
+    border-radius: var(--r-card);
+    padding: 28px 24px;
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(15,8,3,0.92) 0%, rgba(15,8,3,0.65) 45%, rgba(15,8,3,0.25) 100%);
+    z-index: 0;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(0,0,0,0.22); }
+  .service-card__content { position: relative; z-index: 1; }
+  .service-card__icon { font-size: 2rem; margin-bottom: 12px; }
+  .service-card__title { font-family: var(--display); font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; color: #fff; margin-bottom: 8px; }
+  .service-card__text { font-size: 0.85rem; color: rgba(255,255,255,0.78); line-height: 1.55; }
+
+  /* ── About Section ────────────────────────────────────────────── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-sticky { position: sticky; top: calc(var(--nav-h) + 32px); }
+  .about-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--cream-deeper);
+    border: 1px solid var(--beige);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-tint);
+    margin-bottom: 28px;
+  }
+  .about-badge__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+  .about-body p { font-size: 1rem; color: var(--slate); line-height: 1.75; margin-bottom: 24px; }
+  .credentials { display: flex; flex-direction: column; gap: 16px; margin-top: 40px; }
+  .cred-card {
+    background: var(--cream);
+    border: 1px solid var(--beige);
+    border-left: 3px solid var(--primary);
+    border-radius: var(--r-card);
+    padding: 18px 22px;
+  }
+  .cred-card__label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--steel); margin-bottom: 4px; }
+  .cred-card__value { font-family: var(--sans); font-size: 0.95rem; font-weight: 600; color: var(--ink); }
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .about-sticky { position: static; }
+  }
+
+  /* ── Editorial Strip (home about) ────────────────────────────── */
+  .editorial-strip {
+    background: var(--dark);
+    padding-block: 96px;
+    position: relative;
+    overflow: hidden;
+  }
+  .editorial-strip__inner {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 48px);
+    position: relative;
+  }
+  .editorial-strip__watermark {
+    position: absolute;
+    right: -1%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: clamp(7rem, 18vw, 15rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    color: rgba(255,255,255,0.025);
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .editorial-strip__content {
+    position: relative;
+    max-width: 640px;
+  }
+  .editorial-strip__content .section-title { color: #fff; }
+  .editorial-strip__content .section-eyebrow { color: var(--primary); }
+  .editorial-strip__lead {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.65;
+    margin-bottom: 40px;
+  }
+  .editorial-creds {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  .editorial-cred {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-left: 3px solid var(--primary);
+    border-radius: var(--r-card);
+    padding: 14px 18px;
+    flex: 1;
+    min-width: 160px;
+  }
+  .editorial-cred__label { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 4px; }
+  .editorial-cred__value { font-size: 0.88rem; font-weight: 600; color: rgba(255,255,255,0.8); }
+
+  /* ── Mission/Vision ───────────────────────────────────────────── */
+  .mission-section {
+    background: var(--dark);
+    padding-block: 100px;
+  }
+  .mission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .mission-panel {
+    padding: clamp(40px, 6vw, 72px);
+    background: #1a1a1a;
+  }
+  .mission-panel:first-child { background: var(--dark); }
+  .mission-panel__tag {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 20px;
+  }
+  .mission-panel__title { font-family: var(--display); font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; color: #fff; margin-bottom: 20px; }
+  .mission-panel__body { font-size: 0.95rem; color: rgba(255,255,255,0.65); line-height: 1.75; }
+  @media (max-width: 768px) { .mission-grid { grid-template-columns: 1fr; } }
+
+  /* ── Contact / Empleo Page Forms ──────────────────────────────── */
+  .form-page {
+    background:
+      url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80')
+      center / cover no-repeat fixed;
+    position: relative;
+  }
+  .form-page--empleo {
+    background-image: url('https://images.unsplash.com/photo-1567496898669-ee935f5f647a?auto=format&fit=crop&w=1920&q=80');
+  }
+  .form-page__overlay {
+    position: absolute; inset: 0;
+    background: rgba(255,248,224,0.96);
+    pointer-events: none;
+  }
+  .form-page__inner {
+    position: relative;
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding: 100px clamp(16px, 4vw, 48px);
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 72px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .form-page__inner { grid-template-columns: 1fr; gap: 48px; }
+  }
+  .contact-info__title { font-family: var(--display); font-size: clamp(1.8rem, 3.5vw, 2.4rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; color: var(--ink); margin-bottom: 16px; }
+  .contact-info__sub { font-size: 1rem; color: var(--slate); line-height: 1.65; margin-bottom: 40px; }
+  .info-cards { display: flex; flex-direction: column; gap: 16px; }
+  .info-card {
+    background: var(--canvas);
+    border: 1px solid var(--beige);
+    border-radius: var(--r-card);
+    padding: 20px 22px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .info-card__icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+  .info-card__label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--steel); margin-bottom: 4px; }
+  .info-card__value { font-size: 0.92rem; color: var(--ink); font-weight: 500; }
+  .info-card__note { font-size: 0.78rem; color: var(--steel); margin-top: 2px; }
+
+  /* Form */
+  .form-box {
+    background: var(--canvas);
+    border: 1px solid var(--beige);
+    border-radius: 16px;
+    padding: clamp(28px, 4vw, 48px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+  }
+  .form-box__title { font-family: var(--display); font-size: 1.4rem; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 6px; }
+  .form-box__sub { font-size: 0.85rem; color: var(--steel); margin-bottom: 28px; line-height: 1.5; }
+  .form-group { margin-bottom: 18px; }
+  .form-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 7px;
+  }
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    color: var(--ink);
+    background: var(--cream);
+    border: 1.5px solid var(--beige);
+    border-radius: var(--r-btn);
+    padding: 11px 14px;
+    transition: border-color 0.18s, box-shadow 0.18s;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(250,82,15,0.12);
+    background: #fff;
+  }
+  .form-textarea { min-height: 100px; resize: vertical; }
+  .form-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234a4a4a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 38px; }
+
+  /* Anti-bot */
+  .form-honey { display: none !important; }
+  .form-human {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 22px;
+    cursor: pointer;
+  }
+  .form-human input[type="checkbox"] {
+    width: 18px; height: 18px;
+    accent-color: var(--primary);
+    flex-shrink: 0;
+    margin-top: 1px;
+    cursor: pointer;
+  }
+  .form-human span { font-size: 0.82rem; color: var(--slate); line-height: 1.4; }
+  .form-human span strong { color: var(--ink); }
+
+  .form-submit {
+    width: 100%;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    font-family: var(--sans);
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 15px 28px;
+    border-radius: var(--r-btn);
+    cursor: pointer;
+    transition: background 0.18s, transform 0.12s;
+    letter-spacing: 0.04em;
+  }
+  .form-submit:hover:not(:disabled) { background: var(--primary-deep); transform: translateY(-1px); }
+  .form-submit:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .form-success.visible { display: block; }
+  .form-success__icon { font-size: 3rem; margin-bottom: 16px; }
+  .form-success__title { font-family: var(--display); font-size: 1.6rem; color: var(--ink); margin-bottom: 8px; }
+  .form-success__body { font-size: 0.9rem; color: var(--slate); line-height: 1.6; }
+
+  /* ── Nosotros Page ────────────────────────────────────────────── */
+  .nosotros-hero {
+    min-height: 60vh;
+    background:
+      url('https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1920&q=80')
+      center / cover no-repeat;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+  }
+  .nosotros-hero__grade {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(17,17,17,0.88) 0%, rgba(17,17,17,0.4) 55%, transparent 100%);
+  }
+  .nosotros-hero__content {
+    position: relative;
+    padding: 0 clamp(16px, 4vw, 48px) 64px;
+    max-width: var(--wrap);
+    margin: 0 auto;
+    width: 100%;
+  }
+  .nosotros-hero__eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--primary); margin-bottom: 12px; }
+  .nosotros-hero__title { font-family: var(--display); font-size: clamp(1.9rem, 4.5vw, 3.2rem); font-weight: 800; letter-spacing: -0.02em; color: #fff; line-height: 1.08; }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .team-card {
+    background: var(--cream);
+    border: 1px solid var(--beige);
+    border-radius: var(--r-card);
+    padding: 28px 24px;
+  }
+  .team-card__icon { font-size: 2.4rem; margin-bottom: 16px; }
+  .team-card__title { font-family: var(--display); font-size: 1.15rem; color: var(--ink); margin-bottom: 8px; }
+  .team-card__body { font-size: 0.88rem; color: var(--slate); line-height: 1.6; }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--hairline);
+    border-radius: var(--r-card);
+    overflow: hidden;
+  }
+  .value-item {
+    background: var(--canvas);
+    padding: 36px 28px;
+  }
+  .value-item__num { font-family: var(--sans); font-size: 2rem; font-weight: 800; color: var(--primary); opacity: 0.4; line-height: 1; margin-bottom: 10px; }
+  .value-item__title { font-family: var(--sans); font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+  .value-item__body { font-size: 0.85rem; color: var(--slate); line-height: 1.6; }
+  @media (max-width: 768px) { .values-grid { grid-template-columns: 1fr; } }
+
+  /* ── Footer ───────────────────────────────────────────────────── */
+  .footer {
+    background: var(--cream);
+    border-top: 1px solid var(--beige);
+    padding: 48px clamp(16px, 4vw, 48px) 32px;
+  }
+  .footer__inner {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer__brand { font-family: var(--sans); font-size: 0.9rem; font-weight: 800; letter-spacing: -0.01em; color: var(--ink-tint); }
+  .footer__brand span { color: var(--primary); }
+  .footer__copy { font-size: 0.78rem; color: var(--steel); }
+  .footer__links { display: flex; gap: 12px; }
+  .footer__link {
+    background: none; border: none;
+    font-family: var(--sans); font-size: 0.78rem;
+    color: var(--steel); cursor: pointer;
+    transition: color 0.18s;
+    padding: 0;
+  }
+  .footer__link:hover { color: var(--primary); }
+
+  /* ── Transition Overlay ───────────────────────────────────────── */
+  .t-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .t-overlay.active {
+    pointer-events: all;
+    visibility: visible;
+  }
+  .t-photo {
+    position: absolute; inset: 0;
+    background-size: cover;
+    background-position: center;
+    transform-origin: center;
+    will-change: transform;
+  }
+  .t-grade {
+    position: absolute; inset: 0;
+    background: rgba(17,17,17,0.38);
+  }
+
+  /* ── GSAP Init ────────────────────────────────────────────────── */
+  .gsap-up { opacity: 0; transform: translateY(32px); }
+  .gsap-fade { opacity: 0; }
+
+  /* ── Responsive Tweaks ────────────────────────────────────────── */
+  @media (max-width: 600px) {
+    .hero__stats { gap: 12px; }
+    .hero__stat { padding: 14px 18px; }
+    .hero__stat-num { font-size: 1.5rem; }
+    .stats-inner { gap: 32px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .form-page__inner { padding-top: 64px; }
+    .contact-info__title { font-size: 1.8rem; }
+    .nosotros-hero { min-height: 45vh; }
+  }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════
+     TRANSITION OVERLAY
+══════════════════════════════════════════════════════════════ -->
+<div class="t-overlay" id="tOverlay">
+  <div class="t-photo" id="tPhoto"></div>
+  <div class="t-grade"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     PROMO BAR
+══════════════════════════════════════════════════════════════ -->
+<div class="promo-bar" id="promoBar">
+  <span>DACO</span> Lic. <span>SJ-18703-AAC</span> &nbsp;·&nbsp;
+  Broker <span>#18885</span> &nbsp;·&nbsp;
+  <span data-en="Since 2014" data-es="Desde 2014">Desde 2014</span>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     NAV
+══════════════════════════════════════════════════════════════ -->
+<nav class="nav" id="mainNav">
+  <div class="nav__brand" onclick="navigate('home')">
+    <span>Focus</span> Management
+  </div>
+
+  <div class="nav__links">
+    <button class="nav__link active" id="link-home"      onclick="navigate('home')"      data-en="Home"     data-es="Inicio">Inicio</button>
+    <button class="nav__link"        id="link-servicios" onclick="navigate('servicios')" data-en="Services" data-es="Servicios">Servicios</button>
+    <button class="nav__link"        id="link-nosotros"  onclick="navigate('nosotros')"  data-en="About"    data-es="Nosotros">Nosotros</button>
+    <button class="nav__link"        id="link-contacto"  onclick="navigate('contacto')"  data-en="Contact"  data-es="Contacto">Contacto</button>
+    <button class="nav__link"        id="link-empleo"    onclick="navigate('empleo')"    data-en="Careers"  data-es="Empleo">Empleo</button>
+  </div>
+
+  <div class="nav__right">
+    <div class="lang-toggle">
+      <button class="lang-btn"        id="btnEN" onclick="setLang('en')">EN</button>
+      <button class="lang-btn active" id="btnES" onclick="setLang('es')">ES</button>
+    </div>
+    <button class="nav__cta" onclick="navigate('contacto')" data-en="Get Started" data-es="Contáctenos">Contáctenos</button>
+  </div>
+
+  <button class="nav__hamburger" id="hamburgerBtn" aria-label="Menu" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="nav__mobile" id="mobileMenu">
+  <button class="nav__link" onclick="navigate('home');closeMobileMenu()"      data-en="Home"     data-es="Inicio">Inicio</button>
+  <button class="nav__link" onclick="navigate('servicios');closeMobileMenu()" data-en="Services" data-es="Servicios">Servicios</button>
+  <button class="nav__link" onclick="navigate('nosotros');closeMobileMenu()"  data-en="About"    data-es="Nosotros">Nosotros</button>
+  <button class="nav__link" onclick="navigate('contacto');closeMobileMenu()"  data-en="Contact"  data-es="Contacto">Contacto</button>
+  <button class="nav__link" onclick="navigate('empleo');closeMobileMenu()"    data-en="Careers"  data-es="Empleo">Empleo</button>
+  <button class="nav__cta"  onclick="navigate('contacto');closeMobileMenu()" data-en="Get Started" data-es="Contáctenos">Contáctenos</button>
+  <div class="lang-toggle" style="margin-top:8px">
+    <button class="lang-btn"        id="btnEN2" onclick="setLang('en')">EN</button>
+    <button class="lang-btn active" id="btnES2" onclick="setLang('es')">ES</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     PAGE: HOME
+══════════════════════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero__bg"></div>
+    <div class="hero__inner">
+      <p class="hero__eyebrow gsap-up" data-en="Property Management · Puerto Rico" data-es="Administración de Propiedades · Puerto Rico">Administración de Propiedades · Puerto Rico</p>
+      <h1 class="hero__title gsap-up" data-en="Properties managed with precision." data-es="Propiedades administradas con precisión.">Propiedades administradas con precisión.</h1>
+      <p class="hero__sub gsap-up" data-en="Residential, commercial, HOAs and neighborhoods. Trusted in Puerto Rico since 2014." data-es="Residencial, comercial, urbanizaciones y condominios. En Puerto Rico desde 2014.">Residencial, comercial, urbanizaciones y condominios. En Puerto Rico desde 2014.</p>
+      <div class="hero__actions gsap-up">
+        <button class="btn-primary" onclick="navigate('servicios')" data-en="Our Services" data-es="Nuestros Servicios">Nuestros Servicios</button>
+        <button class="btn-outline"  onclick="navigate('contacto')" data-en="Contact Us"   data-es="Contáctenos">Contáctenos</button>
+      </div>
+      <div class="hero__stats">
+        <div class="hero__stat gsap-fade">
+          <div class="hero__stat-num" id="statYears">10+</div>
+          <div class="hero__stat-label" data-en="Years of Experience" data-es="Años de Experiencia">Años de Experiencia</div>
+        </div>
+        <div class="hero__stat gsap-fade">
+          <div class="hero__stat-num" id="statSince">2014</div>
+          <div class="hero__stat-label" data-en="Founded" data-es="Fundada">Fundada</div>
+        </div>
+        <div class="hero__stat gsap-fade">
+          <div class="hero__stat-num" id="statServices">4</div>
+          <div class="hero__stat-label" data-en="Service Areas" data-es="Áreas de Servicio">Áreas de Servicio</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-strip">
+    <div class="marquee-track" id="marqueeTrack">
+      <span class="marquee-item" data-en="Residential Management" data-es="Administración Residencial">Administración Residencial</span>
+      <span class="marquee-item" data-en="Commercial Properties"   data-es="Propiedades Comerciales">Propiedades Comerciales</span>
+      <span class="marquee-item" data-en="HOA Administration"      data-es="Administración de Condominios">Administración de Condominios</span>
+      <span class="marquee-item" data-en="Neighborhoods"           data-es="Urbanizaciones">Urbanizaciones</span>
+      <span class="marquee-item" data-en="Budget Management"       data-es="Gestión de Presupuesto">Gestión de Presupuesto</span>
+      <span class="marquee-item" data-en="Maintenance Coordination" data-es="Coordinación de Mantenimiento">Coordinación de Mantenimiento</span>
+      <span class="marquee-item" data-en="Owner Relations"         data-es="Relación con Propietarios">Relación con Propietarios</span>
+      <span class="marquee-item" data-en="Legal Compliance"        data-es="Cumplimiento Legal">Cumplimiento Legal</span>
+      <!-- duplicate for seamless loop -->
+      <span class="marquee-item" data-en="Residential Management" data-es="Administración Residencial">Administración Residencial</span>
+      <span class="marquee-item" data-en="Commercial Properties"   data-es="Propiedades Comerciales">Propiedades Comerciales</span>
+      <span class="marquee-item" data-en="HOA Administration"      data-es="Administración de Condominios">Administración de Condominios</span>
+      <span class="marquee-item" data-en="Neighborhoods"           data-es="Urbanizaciones">Urbanizaciones</span>
+      <span class="marquee-item" data-en="Budget Management"       data-es="Gestión de Presupuesto">Gestión de Presupuesto</span>
+      <span class="marquee-item" data-en="Maintenance Coordination" data-es="Coordinación de Mantenimiento">Coordinación de Mantenimiento</span>
+      <span class="marquee-item" data-en="Owner Relations"         data-es="Relación con Propietarios">Relación con Propietarios</span>
+      <span class="marquee-item" data-en="Legal Compliance"        data-es="Cumplimiento Legal">Cumplimiento Legal</span>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <section class="stats-strip">
+    <div class="stats-inner">
+      <div class="stat-item gsap-up">
+        <div class="stat-num" id="bigYears">0</div>
+        <div class="stat-label" data-en="Years Experience" data-es="Años de Experiencia">Años de Experiencia</div>
+      </div>
+      <div class="stat-item gsap-up">
+        <div class="stat-num" id="bigFounded">0</div>
+        <div class="stat-label" data-en="Year Founded" data-es="Año Fundada">Año Fundada</div>
+      </div>
+      <div class="stat-item gsap-up">
+        <div class="stat-num" id="bigServices">0</div>
+        <div class="stat-label" data-en="Service Categories" data-es="Categorías de Servicio">Categorías de Servicio</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial About Strip -->
+  <section class="editorial-strip">
+    <div class="editorial-strip__inner">
+      <div class="editorial-strip__watermark">FOCUS</div>
+      <div class="editorial-strip__content">
+        <p class="section-eyebrow gsap-up" data-en="About Us" data-es="Sobre Nosotros">Sobre Nosotros</p>
+        <h2 class="section-title gsap-up" data-en="Trusted in Puerto Rico" data-es="De confianza en Puerto Rico">De confianza en Puerto Rico</h2>
+        <p class="editorial-strip__lead gsap-up" data-en="10+ years of responsible, transparent property management for residential and commercial communities across the island." data-es="Más de 10 años de administración responsable y transparente para comunidades residenciales y comerciales en toda la isla.">Más de 10 años de administración responsable y transparente para comunidades residenciales y comerciales en toda la isla.</p>
+        <div class="editorial-creds">
+          <div class="editorial-cred gsap-up">
+            <div class="editorial-cred__label" data-en="DACO License" data-es="Licencia DACO">Licencia DACO</div>
+            <div class="editorial-cred__value">SJ-18703-AAC</div>
+          </div>
+          <div class="editorial-cred gsap-up">
+            <div class="editorial-cred__label" data-en="Real Estate Broker" data-es="Corredora de Bienes Raíces">Corredora de Bienes Raíces</div>
+            <div class="editorial-cred__value">Charixa Santana · #18885</div>
+          </div>
+          <div class="editorial-cred gsap-up">
+            <div class="editorial-cred__label" data-en="Founded" data-es="Fundada">Fundada</div>
+            <div class="editorial-cred__value">2014 · San Juan, PR</div>
+          </div>
+        </div>
+        <button class="btn-primary gsap-up" onclick="navigate('nosotros')" data-en="Our Story" data-es="Nuestra Historia">Nuestra Historia</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="sunset-stripe"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand"><span>Focus</span> Management Services</div>
+      <div class="footer__copy" data-en="© 2024 Focus Management Services. All rights reserved." data-es="© 2024 Focus Management Services. Todos los derechos reservados.">© 2024 Focus Management Services. Todos los derechos reservados.</div>
+      <div class="footer__links">
+        <button class="footer__link" onclick="navigate('contacto')" data-en="Contact" data-es="Contacto">Contacto</button>
+        <button class="footer__link" onclick="navigate('empleo')"   data-en="Careers" data-es="Empleo">Empleo</button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     PAGE: SERVICIOS
+══════════════════════════════════════════════════════════════ -->
+<div class="page" id="page-servicios">
+
+  <section class="section" style="padding-top:80px">
+    <div class="section-wrap">
+      <p class="section-eyebrow gsap-up" data-en="What We Do" data-es="Lo Que Hacemos">Lo Que Hacemos</p>
+      <h1 class="section-title gsap-up" data-en="Comprehensive Property Management Services" data-es="Servicios Integrales de Administración">Servicios Integrales de Administración</h1>
+      <p class="section-lead gsap-up" data-en="Finances, maintenance, compliance, community — all handled." data-es="Finanzas, mantenimiento, cumplimiento y comunidad — todo resuelto.">Finanzas, mantenimiento, cumplimiento y comunidad — todo resuelto.</p>
+
+      <div class="services-grid">
+        <div class="service-card gsap-up" style="background-image:url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80')">
+          <div class="service-card__content">
+            <div class="service-card__icon">🏢</div>
+            <h3 class="service-card__title" data-en="Residential Complexes" data-es="Complejos Residenciales">Complejos Residenciales</h3>
+            <p class="service-card__text" data-en="HOA financials, resident relations, and facilities maintenance." data-es="Finanzas de junta, relaciones con residentes y mantenimiento.">Finanzas de junta, relaciones con residentes y mantenimiento.</p>
+          </div>
+        </div>
+        <div class="service-card gsap-up" style="background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80')">
+          <div class="service-card__content">
+            <div class="service-card__icon">🏗️</div>
+            <h3 class="service-card__title" data-en="Commercial Properties" data-es="Propiedades Comerciales">Propiedades Comerciales</h3>
+            <p class="service-card__text" data-en="Office buildings and retail centers managed with precision." data-es="Edificios de oficinas y centros comerciales administrados con precisión.">Edificios de oficinas y centros comerciales administrados con precisión.</p>
+          </div>
+        </div>
+        <div class="service-card gsap-up" style="background-image:url('https://images.unsplash.com/photo-1448630360428-65456885c650?auto=format&fit=crop&w=800&q=80')">
+          <div class="service-card__content">
+            <div class="service-card__icon">🏘️</div>
+            <h3 class="service-card__title" data-en="Neighborhoods & HOAs" data-es="Urbanizaciones y Condominios">Urbanizaciones y Condominios</h3>
+            <p class="service-card__text" data-en="HOA governance and budget control, fully compliant with Puerto Rico law." data-es="Gobernanza de juntas y control presupuestario, en cumplimiento con la ley de Puerto Rico.">Gobernanza de juntas y control presupuestario, en cumplimiento con la ley de Puerto Rico.</p>
+          </div>
+        </div>
+        <div class="service-card gsap-up" style="background-image:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80')">
+          <div class="service-card__content">
+            <div class="service-card__icon">🔑</div>
+            <h3 class="service-card__title" data-en="Property Rentals" data-es="Alquiler de Propiedades">Alquiler de Propiedades</h3>
+            <p class="service-card__text" data-en="Tenant screening, rent collection, and property upkeep." data-es="Selección de inquilinos, cobro de renta y mantenimiento.">Selección de inquilinos, cobro de renta y mantenimiento.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Highlights -->
+  <section class="mission-section">
+    <div class="section-wrap">
+      <p class="section-eyebrow" style="color:var(--primary)" data-en="Why Choose Focus" data-es="Por Qué Elegir Focus">Por Qué Elegir Focus</p>
+      <h2 class="section-title" style="color:#fff;margin-bottom:48px" data-en="An integrated management model" data-es="Un modelo de administración integral">Un modelo de administración integral</h2>
+      <div class="mission-grid">
+        <div class="mission-panel">
+          <div class="mission-panel__tag" data-en="Financial Management" data-es="Gestión Financiera">Gestión Financiera</div>
+          <h3 class="mission-panel__title" data-en="Transparent Finances" data-es="Finanzas Transparentes">Finanzas Transparentes</h3>
+          <p class="mission-panel__body" data-en="Monthly reports, dues collection, and reserve funds — transparent and accessible to the board." data-es="Informes mensuales, cobro de cuotas y fondo de reserva — transparente y accesible a la junta.">Informes mensuales, cobro de cuotas y fondo de reserva — transparente y accesible a la junta.</p>
+        </div>
+        <div class="mission-panel">
+          <div class="mission-panel__tag" data-en="Maintenance" data-es="Mantenimiento">Mantenimiento</div>
+          <h3 class="mission-panel__title" data-en="Proactive Maintenance" data-es="Mantenimiento Proactivo">Mantenimiento Proactivo</h3>
+          <p class="mission-panel__body" data-en="Preventive and corrective maintenance, vendor coordination, and emergency response." data-es="Mantenimiento preventivo y correctivo, coordinación de contratistas y respuesta a emergencias.">Mantenimiento preventivo y correctivo, coordinación de contratistas y respuesta a emergencias.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sunset-stripe"></div>
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand"><span>Focus</span> Management Services</div>
+      <div class="footer__copy" data-en="© 2024 Focus Management Services." data-es="© 2024 Focus Management Services.">© 2024 Focus Management Services.</div>
+      <div class="footer__links">
+        <button class="footer__link" onclick="navigate('contacto')" data-en="Contact" data-es="Contacto">Contacto</button>
+        <button class="footer__link" onclick="navigate('empleo')"   data-en="Careers" data-es="Empleo">Empleo</button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     PAGE: NOSOTROS
+══════════════════════════════════════════════════════════════ -->
+<div class="page" id="page-nosotros">
+
+  <div class="nosotros-hero">
+    <div class="nosotros-hero__grade"></div>
+    <div class="nosotros-hero__content">
+      <p class="nosotros-hero__eyebrow gsap-up" data-en="Our Story" data-es="Nuestra Historia">Nuestra Historia</p>
+      <h1 class="nosotros-hero__title gsap-up" data-en="Trust. Excellence. Results." data-es="Confianza. Excelencia. Resultados.">Confianza. Excelencia. Resultados.</h1>
+    </div>
+  </div>
+
+  <section class="section" style="background:var(--cream)">
+    <div class="section-wrap about-grid">
+      <div class="about-sticky">
+        <div class="about-badge gsap-fade"><div class="about-badge__dot"></div> <span data-en="Since 2014" data-es="Desde 2014">Desde 2014</span></div>
+        <h2 class="section-title" data-en="A decade of professional management" data-es="Una década de administración profesional">Una década de administración profesional</h2>
+        <div class="credentials" style="margin-top:28px">
+          <div class="cred-card gsap-up">
+            <div class="cred-card__label" data-en="DACO License" data-es="Licencia DACO">Licencia DACO</div>
+            <div class="cred-card__value">SJ-18703-AAC</div>
+          </div>
+          <div class="cred-card gsap-up">
+            <div class="cred-card__label" data-en="Real Estate Broker" data-es="Corredora de Bienes Raíces">Corredora de Bienes Raíces</div>
+            <div class="cred-card__value">Charixa Santana · Lic. #18885</div>
+          </div>
+          <div class="cred-card gsap-up">
+            <div class="cred-card__label" data-en="Headquarters" data-es="Sede">Sede</div>
+            <div class="cred-card__value">San Juan, Puerto Rico</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-body">
+        <p class="gsap-up" data-en="Founded in 2014 with one goal: responsible, transparent property management for communities across Puerto Rico." data-es="Fundada en 2014 con un objetivo: administración responsable y transparente para comunidades en toda Puerto Rico.">Fundada en 2014 con un objetivo: administración responsable y transparente para comunidades en toda Puerto Rico.</p>
+        <p class="gsap-up" data-en="Specialists in HOA governance, condominiums, residential complexes, and commercial properties — always compliant with Puerto Rico's Condominium Law and DACO." data-es="Especialistas en juntas de condominios, complejos residenciales y propiedades comerciales — en cumplimiento con la Ley de Condominios y el DACO.">Especialistas en juntas de condominios, complejos residenciales y propiedades comerciales — en cumplimiento con la Ley de Condominios y el DACO.</p>
+        <p class="gsap-up" data-en="Every client is a long-term partnership. Accessible, accountable, focused on results." data-es="Cada cliente es una relación a largo plazo. Accesibles, responsables y enfocados en resultados.">Cada cliente es una relación a largo plazo. Accesibles, responsables y enfocados en resultados.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission / Vision -->
+  <section class="mission-section">
+    <div class="section-wrap">
+      <div class="mission-grid">
+        <div class="mission-panel">
+          <div class="mission-panel__tag" data-en="Our Mission" data-es="Nuestra Misión">Nuestra Misión</div>
+          <h2 class="mission-panel__title" data-en="Mission" data-es="Misión">Misión</h2>
+          <p class="mission-panel__body" data-en="Protect property values, strengthen communities, and earn lasting trust." data-es="Proteger el valor de las propiedades, fortalecer la comunidad y generar confianza duradera.">Proteger el valor de las propiedades, fortalecer la comunidad y generar confianza duradera.</p>
+        </div>
+        <div class="mission-panel">
+          <div class="mission-panel__tag" data-en="Our Vision" data-es="Nuestra Visión">Nuestra Visión</div>
+          <h2 class="mission-panel__title" data-en="Vision" data-es="Visión">Visión</h2>
+          <p class="mission-panel__body" data-en="The leading property management firm in Puerto Rico — recognized for integrity and commitment to every community we serve." data-es="La firma líder en administración de propiedades en Puerto Rico — reconocida por integridad y compromiso con cada comunidad que servimos.">La firma líder en administración de propiedades en Puerto Rico — reconocida por integridad y compromiso con cada comunidad que servimos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="section">
+    <div class="section-wrap">
+      <p class="section-eyebrow gsap-up" data-en="Our Values" data-es="Nuestros Valores">Nuestros Valores</p>
+      <h2 class="section-title gsap-up" data-en="What guides us every day" data-es="Lo que nos guía cada día">Lo que nos guía cada día</h2>
+      <div class="values-grid" style="margin-top:48px">
+        <div class="value-item gsap-up">
+          <div class="value-item__num">01</div>
+          <div class="value-item__title" data-en="Responsibility" data-es="Responsabilidad">Responsabilidad</div>
+          <div class="value-item__body" data-en="Full ownership of every property entrusted to us." data-es="Total responsabilidad de cada propiedad que nos confían.">Total responsabilidad de cada propiedad que nos confían.</div>
+        </div>
+        <div class="value-item gsap-up">
+          <div class="value-item__num">02</div>
+          <div class="value-item__title" data-en="Transparency" data-es="Transparencia">Transparencia</div>
+          <div class="value-item__body" data-en="Clear reports, honest communication. Clients always know where their money goes." data-es="Informes claros, comunicación honesta. Nuestros clientes saben a dónde va su dinero.">Informes claros, comunicación honesta. Nuestros clientes saben a dónde va su dinero.</div>
+        </div>
+        <div class="value-item gsap-up">
+          <div class="value-item__num">03</div>
+          <div class="value-item__title" data-en="Professionalism" data-es="Profesionalismo">Profesionalismo</div>
+          <div class="value-item__body" data-en="Licensed, trained, and fully compliant with industry standards." data-es="Licenciados, capacitados y en total cumplimiento con los estándares de la industria.">Licenciados, capacitados y en total cumplimiento con los estándares de la industria.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sunset-stripe"></div>
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand"><span>Focus</span> Management Services</div>
+      <div class="footer__copy" data-en="© 2024 Focus Management Services." data-es="© 2024 Focus Management Services.">© 2024 Focus Management Services.</div>
+      <div class="footer__links">
+        <button class="footer__link" onclick="navigate('contacto')" data-en="Contact" data-es="Contacto">Contacto</button>
+        <button class="footer__link" onclick="navigate('empleo')"   data-en="Careers" data-es="Empleo">Empleo</button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     PAGE: CONTACTO
+══════════════════════════════════════════════════════════════ -->
+<div class="page" id="page-contacto">
+  <div class="form-page">
+    <div class="form-page__overlay"></div>
+    <div class="form-page__inner">
+
+      <!-- Info Side -->
+      <div class="contact-info">
+        <p class="section-eyebrow gsap-up" data-en="Get In Touch" data-es="Comuníquese Con Nosotros">Comuníquese Con Nosotros</p>
+        <h1 class="contact-info__title gsap-up" data-en="Let's talk about your property" data-es="Hablemos de su propiedad">Hablemos de su propiedad</h1>
+        <p class="contact-info__sub gsap-up" data-en="Tell us about your property. We respond within one business day." data-es="Cuéntenos sobre su propiedad. Respondemos en un día hábil.">Cuéntenos sobre su propiedad. Respondemos en un día hábil.</p>
+        <div class="info-cards">
+          <div class="info-card gsap-up">
+            <div class="info-card__icon">📞</div>
+            <div>
+              <div class="info-card__label" data-en="Phone" data-es="Teléfono">Teléfono</div>
+              <div class="info-card__value">(787) 444-6859</div>
+              <div class="info-card__note" data-en="Mon–Sat · 9:00am–6:00pm" data-es="Lun–Sáb · 9:00am–6:00pm">Lun–Sáb · 9:00am–6:00pm</div>
+            </div>
+          </div>
+          <div class="info-card gsap-up">
+            <div class="info-card__icon">✉️</div>
+            <div>
+              <div class="info-card__label" data-en="Email" data-es="Correo">Correo</div>
+              <div class="info-card__value">focusmanagement@rocketmail.com</div>
+              <div class="info-card__note" data-en="Extended hours for emergencies" data-es="Horario extendido para emergencias">Horario extendido para emergencias</div>
+            </div>
+          </div>
+          <div class="info-card gsap-up">
+            <div class="info-card__icon">📍</div>
+            <div>
+              <div class="info-card__label" data-en="Location" data-es="Ubicación">Ubicación</div>
+              <div class="info-card__value">San Juan, Puerto Rico</div>
+              <div class="info-card__note" data-en="Serving all of Puerto Rico" data-es="Sirviendo todo Puerto Rico">Sirviendo todo Puerto Rico</div>
+            </div>
+          </div>
+          <div class="info-card gsap-up">
+            <div class="info-card__icon">🏛️</div>
+            <div>
+              <div class="info-card__label" data-en="Licenses" data-es="Licencias">Licencias</div>
+              <div class="info-card__value">DACO SJ-18703-AAC · Broker #18885</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Side -->
+      <div class="form-box gsap-up" id="contactFormBox">
+        <h2 class="form-box__title" data-en="Send us a message" data-es="Envíenos un mensaje">Envíenos un mensaje</h2>
+        <p class="form-box__sub" data-en="Fill out the form and we'll get back to you within one business day." data-es="Complete el formulario y nos comunicaremos en un día hábil.">Complete el formulario y nos comunicaremos en un día hábil.</p>
+
+        <form id="contactForm" novalidate>
+          <!-- Honeypot (hidden from humans) -->
+          <input class="form-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_subject" value="Nuevo Mensaje de Contacto — Focus Management" />
+
+          <div class="form-group">
+            <label class="form-label" for="cName" data-en="Full Name *" data-es="Nombre Completo *">Nombre Completo *</label>
+            <input class="form-input" type="text" id="cName" name="name" placeholder="Juan Pérez" required minlength="2" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cPhone" data-en="Phone Number *" data-es="Número de Teléfono *">Número de Teléfono *</label>
+            <input class="form-input" type="tel" id="cPhone" name="phone" placeholder="(787) 000-0000" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cEmail" data-en="Email Address *" data-es="Correo Electrónico *">Correo Electrónico *</label>
+            <input class="form-input" type="email" id="cEmail" name="email" placeholder="juan@ejemplo.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cCity" data-en="City / Municipality *" data-es="Ciudad / Municipio *">Ciudad / Municipio *</label>
+            <input class="form-input" type="text" id="cCity" name="city" placeholder="San Juan" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cComment" data-en="Comments / Project Details" data-es="Comentarios / Detalles del Proyecto">Comentarios / Detalles del Proyecto</label>
+            <textarea class="form-textarea" id="cComment" name="message" placeholder="Cuéntenos sobre su propiedad y cómo podemos ayudarle…"></textarea>
+          </div>
+
+          <!-- Human check -->
+          <label class="form-human" id="cHumanLabel">
+            <input type="checkbox" id="cHuman" required />
+            <span data-en="I confirm I am a human submitting this form voluntarily. <strong>Not a bot.</strong>" data-es="Confirmo que soy una persona enviando este formulario voluntariamente. <strong>No soy un robot.</strong>">Confirmo que soy una persona enviando este formulario voluntariamente. <strong>No soy un robot.</strong></span>
+          </label>
+
+          <button type="submit" class="form-submit" id="cSubmit" data-en="Send Message" data-es="Enviar Mensaje">Enviar Mensaje</button>
+        </form>
+
+        <div class="form-success" id="cSuccess">
+          <div class="form-success__icon">✅</div>
+          <h3 class="form-success__title" data-en="Message Sent!" data-es="¡Mensaje Enviado!">¡Mensaje Enviado!</h3>
+          <p class="form-success__body" data-en="Thank you for reaching out. A member of our team will contact you within one business day." data-es="Gracias por comunicarse. Un miembro de nuestro equipo se pondrá en contacto en un día hábil.">Gracias por comunicarse. Un miembro de nuestro equipo se pondrá en contacto en un día hábil.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="sunset-stripe"></div>
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand"><span>Focus</span> Management Services</div>
+      <div class="footer__copy" data-en="© 2024 Focus Management Services." data-es="© 2024 Focus Management Services.">© 2024 Focus Management Services.</div>
+      <div class="footer__links">
+        <button class="footer__link" onclick="navigate('empleo')" data-en="Careers" data-es="Empleo">Empleo</button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     PAGE: EMPLEO
+══════════════════════════════════════════════════════════════ -->
+<div class="page" id="page-empleo">
+  <div class="form-page form-page--empleo">
+    <div class="form-page__overlay"></div>
+    <div class="form-page__inner">
+
+      <!-- Info Side -->
+      <div class="contact-info">
+        <p class="section-eyebrow gsap-up" data-en="Join Our Team" data-es="Únase a Nuestro Equipo">Únase a Nuestro Equipo</p>
+        <h1 class="contact-info__title gsap-up" data-en="Grow with Focus Management" data-es="Crezca con Focus Management">Crezca con Focus Management</h1>
+        <p class="contact-info__sub gsap-up" data-en="Send us your info and we'll reach out when there's an opening for you." data-es="Envíenos su información y le contactaremos cuando haya una oportunidad.">Envíenos su información y le contactaremos cuando haya una oportunidad.</p>
+        <div class="info-cards">
+          <div class="info-card gsap-up">
+            <div class="info-card__icon">🔧</div>
+            <div>
+              <div class="info-card__label" data-en="Maintenance" data-es="Mantenimiento">Mantenimiento</div>
+              <div class="info-card__value" data-en="General repairs, upkeep, and preventive maintenance of managed properties." data-es="Reparaciones generales, mantenimiento preventivo y correctivo de propiedades administradas.">Reparaciones generales, mantenimiento preventivo y correctivo de propiedades administradas.</div>
+            </div>
+          </div>
+          <div class="info-card gsap-up">
+            <div class="info-card__icon">📋</div>
+            <div>
+              <div class="info-card__label" data-en="Administrator's Assistant" data-es="Asistente de Administración">Asistente de Administración</div>
+              <div class="info-card__value" data-en="Administrative support, resident communication, scheduling, and documentation." data-es="Apoyo administrativo, comunicación con residentes, programación y documentación.">Apoyo administrativo, comunicación con residentes, programación y documentación.</div>
+            </div>
+          </div>
+          <div class="info-card gsap-up">
+            <div class="info-card__icon">🛠️</div>
+            <div>
+              <div class="info-card__label" data-en="Handyman" data-es="Handyman">Handyman</div>
+              <div class="info-card__value" data-en="Versatile repair and maintenance tasks across multiple properties." data-es="Tareas de reparación y mantenimiento versátiles en múltiples propiedades.">Tareas de reparación y mantenimiento versátiles en múltiples propiedades.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Side -->
+      <div class="form-box gsap-up" id="empleoFormBox">
+        <h2 class="form-box__title" data-en="Apply Now" data-es="Aplique Ahora">Aplique Ahora</h2>
+        <p class="form-box__sub" data-en="Tell us about yourself and the role you're interested in. We'll review your application and contact you." data-es="Cuéntenos sobre usted y el puesto en que está interesado. Revisaremos su solicitud y nos comunicaremos con usted.">Cuéntenos sobre usted y el puesto en que está interesado. Revisaremos su solicitud y nos comunicaremos con usted.</p>
+
+        <form id="empleoForm" novalidate>
+          <!-- Honeypot -->
+          <input class="form-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_subject" value="Nueva Solicitud de Empleo — Focus Management" />
+
+          <div class="form-group">
+            <label class="form-label" for="eName" data-en="Full Name *" data-es="Nombre Completo *">Nombre Completo *</label>
+            <input class="form-input" type="text" id="eName" name="name" placeholder="María García" required minlength="2" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ePhone" data-en="Phone Number *" data-es="Número de Teléfono *">Número de Teléfono *</label>
+            <input class="form-input" type="tel" id="ePhone" name="phone" placeholder="(787) 000-0000" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="eEmail" data-en="Email Address *" data-es="Correo Electrónico *">Correo Electrónico *</label>
+            <input class="form-input" type="email" id="eEmail" name="email" placeholder="maria@ejemplo.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="eCity" data-en="City / Municipality *" data-es="Ciudad / Municipio *">Ciudad / Municipio *</label>
+            <input class="form-input" type="text" id="eCity" name="city" placeholder="Bayamón" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="eJob" data-en="Position of Interest *" data-es="Puesto de Interés *">Puesto de Interés *</label>
+            <select class="form-select" id="eJob" name="position" required>
+              <option value="" disabled selected data-en="Select a position…" data-es="Seleccione un puesto…">Seleccione un puesto…</option>
+              <option value="Maintenance"             data-en="Maintenance"              data-es="Mantenimiento">Mantenimiento</option>
+              <option value="Administrators Assistant" data-en="Administrator's Assistant" data-es="Asistente de Administración">Asistente de Administración</option>
+              <option value="Handyman"                data-en="Handyman"                 data-es="Handyman">Handyman</option>
+            </select>
+          </div>
+
+          <!-- Human check -->
+          <label class="form-human" id="eHumanLabel">
+            <input type="checkbox" id="eHuman" required />
+            <span data-en="I confirm I am a human submitting this form voluntarily. <strong>Not a bot.</strong>" data-es="Confirmo que soy una persona enviando este formulario voluntariamente. <strong>No soy un robot.</strong>">Confirmo que soy una persona enviando este formulario voluntariamente. <strong>No soy un robot.</strong></span>
+          </label>
+
+          <button type="submit" class="form-submit" id="eSubmit" data-en="Submit Application" data-es="Enviar Solicitud">Enviar Solicitud</button>
+        </form>
+
+        <div class="form-success" id="eSuccess">
+          <div class="form-success__icon">🎉</div>
+          <h3 class="form-success__title" data-en="Application Received!" data-es="¡Solicitud Recibida!">¡Solicitud Recibida!</h3>
+          <p class="form-success__body" data-en="Thank you for your interest in joining Focus Management. We'll review your application and reach out when there's a match." data-es="Gracias por su interés en unirse a Focus Management. Revisaremos su solicitud y nos comunicaremos cuando haya una coincidencia.">Gracias por su interés en unirse a Focus Management. Revisaremos su solicitud y nos comunicaremos cuando haya una coincidencia.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="sunset-stripe"></div>
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand"><span>Focus</span> Management Services</div>
+      <div class="footer__copy" data-en="© 2024 Focus Management Services." data-es="© 2024 Focus Management Services.">© 2024 Focus Management Services.</div>
+      <div class="footer__links">
+        <button class="footer__link" onclick="navigate('contacto')" data-en="Contact" data-es="Contacto">Contacto</button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════════════════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* ── Language System ─────────────────────────────────────────── */
+let currentLang = 'es';
+
+function setLang(lang) {
+  if (lang === currentLang) return;
+  currentLang = lang;
+  ['btnEN','btnEN2'].forEach(id => { const b = document.getElementById(id); if(b) b.classList.toggle('active', lang==='en'); });
+  ['btnES','btnES2'].forEach(id => { const b = document.getElementById(id); if(b) b.classList.toggle('active', lang==='es'); });
+  document.documentElement.lang = lang;
+  const els = document.querySelectorAll('[data-en][data-es]');
+  gsap.to(els, { opacity: 0, duration: 0.15, ease: 'power2.in', onComplete: () => {
+    els.forEach(el => { const t = el.getAttribute('data-' + lang); if (t !== null) el.innerHTML = t; });
+    gsap.to(els, { opacity: 1, duration: 0.25, ease: 'power2.out' });
+  }});
+  // Update select options text
+  document.querySelectorAll('select option[data-' + lang + ']').forEach(opt => {
+    opt.textContent = opt.getAttribute('data-' + lang);
+  });
+}
+
+/* ── Transition Config ───────────────────────────────────────── */
+const PAGES = {
+  home:      { img: 'photo-1460317442991-0ec209397118', label: 'Focus Management · Puerto Rico',     dest: 'INICIO' },
+  servicios: { img: 'photo-1486325212027-8081e485255e', label: 'Complejo Residencial Palmas del Mar', dest: 'SERVICIOS' },
+  nosotros:  { img: 'photo-1580587771525-78b9dba3b914', label: 'Torre Focus Management',              dest: 'NOSOTROS' },
+  contacto:  { img: 'photo-1574362848149-11496d93a7c7', label: 'Oficinas Centrales, San Juan',        dest: 'CONTACTO' },
+  empleo:    { img: 'photo-1567496898669-ee935f5f647a', label: 'Centro de Operaciones',               dest: 'EMPLEO' },
+};
+
+let currentPage = 'home';
+let isTransitioning = false;
+
+/* ── Page Navigation ─────────────────────────────────────────── */
+function navigate(target) {
+  if (target === currentPage || isTransitioning) return;
+  isTransitioning = true;
+  runTransition(target);
+}
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const pg = document.getElementById('page-' + id);
+  if (pg) {
+    pg.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    currentPage = id;
+    updateNavLinks(id);
+    initPageAnimations(id);
+  }
+}
+
+function updateNavLinks(id) {
+  document.querySelectorAll('.nav__link').forEach(btn => {
+    const btnId = btn.id ? btn.id.replace('link-', '') : '';
+    btn.classList.toggle('active', btnId === id);
+  });
+}
+
+/* ── Transition ──────────────────────────────────────────────── */
+function runTransition(target) {
+  const cfg     = PAGES[target] || PAGES.home;
+  const overlay = document.getElementById('tOverlay');
+  const photo   = document.getElementById('tPhoto');
+
+  photo.style.backgroundImage = `url('https://images.unsplash.com/${cfg.img}?auto=format&fit=crop&w=1920&q=80')`;
+
+  // Start slightly zoomed in — zooms out as you "exit" the current space
+  gsap.set(overlay, { opacity: 0 });
+  gsap.set(photo,   { scale: 1.1 });
+  overlay.classList.add('active');
+
+  gsap.timeline()
+    // Fade in and zoom out — stepping back from a building
+    .to(overlay, { opacity: 1, duration: 0.22, ease: 'power2.out' })
+    .to(photo,   { scale: 1.0, duration: 0.55, ease: 'power2.out' }, 0)
+    // At the midpoint, swap the page while overlay still covers
+    .call(() => { showPage(target); }, null, 0.38)
+    // Zoom new photo back in slightly as you enter the next space, then fade out
+    .to(photo,   { scale: 1.04, duration: 0.3, ease: 'power1.in' }, 0.38)
+    .to(overlay, {
+      opacity: 0, duration: 0.28, ease: 'power2.in',
+      onComplete: () => { overlay.classList.remove('active'); isTransitioning = false; }
+    }, 0.5);
+}
+
+/* ── Page Animations (GSAP ScrollTrigger per page) ───────────── */
+function initPageAnimations(pageId) {
+  // Kill old ScrollTriggers to avoid leaks on re-visit
+  ScrollTrigger.getAll().forEach(st => st.kill());
+
+  const page = document.getElementById('page-' + pageId);
+  if (!page) return;
+
+  // Animate .gsap-up and .gsap-fade elements
+  page.querySelectorAll('.gsap-up').forEach(el => {
+    gsap.fromTo(el,
+      { opacity: 0, y: 32 },
+      { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 88%', once: true } }
+    );
+  });
+  page.querySelectorAll('.gsap-fade').forEach(el => {
+    gsap.fromTo(el,
+      { opacity: 0 },
+      { opacity: 1, duration: 0.7, ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 88%', once: true } }
+    );
+  });
+
+  // Counter animation on home stats strip
+  if (pageId === 'home') {
+    const counters = [
+      { id: 'bigYears',    end: 10,   suffix: '+' },
+      { id: 'bigFounded',  end: 2014, suffix: ''  },
+      { id: 'bigServices', end: 4,    suffix: ''  },
+    ];
+    counters.forEach(({ id, end, suffix }) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const obj = { val: 0 };
+      gsap.to(obj, {
+        val: end, duration: 1.8, ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+        onUpdate: () => { el.textContent = Math.round(obj.val) + suffix; }
+      });
+    });
+  }
+}
+
+/* ── Mobile Menu ─────────────────────────────────────────────── */
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const btn  = document.getElementById('hamburgerBtn');
+  const open = menu.classList.toggle('open');
+  btn.classList.toggle('open', open);
+}
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburgerBtn').classList.remove('open');
+}
+
+/* ── Form Logic — Contact ────────────────────────────────────── */
+(function() {
+  const form    = document.getElementById('contactForm');
+  const submit  = document.getElementById('cSubmit');
+  const success = document.getElementById('cSuccess');
+  let loadTime  = Date.now();
+
+  document.getElementById('page-contacto').addEventListener('focusin', () => { loadTime = loadTime || Date.now(); }, { once: true });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    // Anti-bot: honeypot
+    if (form._honey && form._honey.value) return;
+    // Anti-bot: timing (must take >3 seconds)
+    if (Date.now() - loadTime < 3000) {
+      alert(currentLang === 'es' ? 'Por favor, complete el formulario con calma.' : 'Please take a moment to fill out the form.');
+      return;
+    }
+    // Anti-bot: human checkbox
+    if (!document.getElementById('cHuman').checked) {
+      alert(currentLang === 'es' ? 'Por favor confirme que es humano.' : 'Please confirm you are human.');
+      return;
+    }
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+
+    submit.disabled = true;
+    submit.textContent = currentLang === 'es' ? 'Enviando…' : 'Sending…';
+
+    const data = new FormData(form);
+    try {
+      await fetch('https://formsubmit.co/ajax/focusmanagement@rocketmail.com', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: data
+      });
+    } catch (_) { /* show success regardless */ }
+
+    form.style.display = 'none';
+    success.classList.add('visible');
+    success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+})();
+
+/* ── Form Logic — Empleo ─────────────────────────────────────── */
+(function() {
+  const form    = document.getElementById('empleoForm');
+  const submit  = document.getElementById('eSubmit');
+  const success = document.getElementById('eSuccess');
+  let loadTime  = Date.now();
+
+  document.getElementById('page-empleo').addEventListener('focusin', () => { loadTime = loadTime || Date.now(); }, { once: true });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (form._honey && form._honey.value) return;
+    if (Date.now() - loadTime < 3000) {
+      alert(currentLang === 'es' ? 'Por favor, complete el formulario con calma.' : 'Please take a moment to fill out the form.');
+      return;
+    }
+    if (!document.getElementById('eHuman').checked) {
+      alert(currentLang === 'es' ? 'Por favor confirme que es humano.' : 'Please confirm you are human.');
+      return;
+    }
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+
+    submit.disabled = true;
+    submit.textContent = currentLang === 'es' ? 'Enviando…' : 'Sending…';
+
+    const data = new FormData(form);
+    try {
+      await fetch('https://formsubmit.co/ajax/focusmanagement@rocketmail.com', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: data
+      });
+    } catch (_) { /* show success regardless */ }
+
+    form.style.display = 'none';
+    success.classList.add('visible');
+    success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+})();
+
+/* ── Boot ────────────────────────────────────────────────────── */
+(function init() {
+  showPage('home');
+})();
+</script>
+</body>
+</html>
